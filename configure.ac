@@ -2,7 +2,7 @@
 #
 AC_PREREQ(2.59)
 
-define([sockperf_version], esyscmd([sh -c "head -1 ./build/current-version | tr -d '\n'"]))
+define([sockperf_version], esyscmd([sh -c 'v=$(head -1 ./build/current-version 2>/dev/null | tr -d "\n"); [ -n "$v" ] || v=$(head -1 ./sockperf-version | tr -d "\n"); printf "%s" "$v"']))
 AC_INIT([SOCKPERF], [sockperf_version], [http://github.com/mellanox/sockperf/issues])
 
 AC_CONFIG_HEADERS([config.h])
